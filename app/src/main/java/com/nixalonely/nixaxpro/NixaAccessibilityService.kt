@@ -6,27 +6,26 @@ import android.graphics.Path
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 
-/**
- * Starter input service. It deliberately does not inject gestures yet:
- * key-to-touch mapping requires a calibrated game-specific profile and
- * must be tested with the target Android version/device.
- */
 class NixaAccessibilityService : AccessibilityService() {
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) { /* No event data collected. */ }
-
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
     override fun onInterrupt() {}
 
     override fun onKeyEvent(event: KeyEvent): Boolean {
-        if (event.action != KeyEvent.ACTION_DOWN || event.repeatCount > 0) return false
+        if (event.repeatCount > 0) return false
+        val key = KeyEvent.keyCodeToString(event.keyCode).removePrefix("KEYCODE_")
         val prefs = getSharedPreferences("nixa", MODE_PRIVATE)
-        val key = KeyEvent.keyCodeToString(event.keyCode)
-            .removePrefix("KEYCODE_")
         val x = prefs.getFloat("key_${key}_x", -1f)
         val y = prefs.getFloat("key_${key}_y", -1f)
         if (x < 0f || y < 0f) return false
-
-        // Placeholder: dispatchGesture needs calibrated pixel coordinates and
-        // game-specific press/release behavior. Avoid sending unsafe blind taps.
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            val dm = resources.displayMetrics
+            val path = Path().apply { moveTo(x*dm.widthPixels, y*dm.heightPixels) }
+            val gesture = GestureDescription.Builder()
+                .addStroke(GestureDescription.StrokeDescription(path,0,70))
+                .build()
+            dispatchGesture(gesture,null,null)
+            return true
+        }
         return false
     }
 }

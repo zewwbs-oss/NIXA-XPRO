@@ -1,195 +1,105 @@
 package com.nixalonely.nixaxpro
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
+import android.widget.*
 
 class MainActivity : Activity() {
-
-    private val bg = Color.rgb(10, 13, 20)
-    private val panel = Color.rgb(22, 28, 40)
-    private val blue = Color.rgb(35, 125, 255)
-    private val muted = Color.rgb(155, 166, 185)
+    private val bg = Color.rgb(9, 13, 25)
+    private val panel = Color.rgb(20, 29, 49)
+    private val blue = Color.rgb(48, 125, 255)
+    private lateinit var root: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        buildHome()
+        window.statusBarColor = bg
+        window.navigationBarColor = bg
+        build()
     }
 
-    private fun buildHome() {
-        val root = LinearLayout(this).apply {
+    private fun build() {
+        val scroll = ScrollView(this)
+        root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(22, 28, 22, 20)
+            setPadding(20, 24, 20, 28)
             setBackgroundColor(bg)
         }
-
-        val scroll = ScrollView(this)
         scroll.addView(root)
+        setContentView(scroll)
 
-        root.addView(text("NIXA XPRO", 30, Color.WHITE, true))
-        root.addView(text("BY NIXALONELY", 11, blue, true))
-        root.addView(space(28))
-
-        root.addView(section("KEYMAPPER CONTROL"))
-
-        val status = if (Settings.Secure.getInt(
-                contentResolver,
-                Settings.Secure.ACCESSIBILITY_ENABLED, 0
-            ) == 1
-        ) "ACCESSIBILITY: CHECK SETTINGS"
-        else "ACCESSIBILITY: NOT CHECKED"
-
-        root.addView(card(status, muted))
-        root.addView(space(18))
-
-        addMenu(root, "SELECT GAME", "Pilih game yang ingin digunakan") {
-            showInstalledGames()
-        }
-
-        addMenu(root, "KEY MAPPING", "Atur tombol keyboard dan posisi kontrol") {
+        text("NIXA XPRO", 29, Color.WHITE, true)
+        text("BY NIXALONELY  •  GAMING CONTROL", 11, blue, true)
+        space(24)
+        val prefs = getSharedPreferences("nixa", MODE_PRIVATE)
+        val game = prefs.getString("selected_game_name", "Belum ada game dipilih")
+        text("GAME TERPILIH", 11, Color.LTGRAY, true)
+        text(game ?: "Belum ada game dipilih", 18, Color.WHITE, true)
+        space(12)
+        button("PILIH GAME", true) { chooseGame() }
+        space(20)
+        text("CONTROL CENTER", 13, blue, true)
+        button("KEY MAPPING EDITOR", true) {
             startActivity(Intent(this, KeymapActivity::class.java))
         }
-
-        addMenu(root, "CONTROL PROFILE", "Lihat profil kontrol tersimpan") {
-            showProfiles()
+        button("CONTROL PROFILE & TEXTURE", false) {
+            startActivity(Intent(this, GraphicsActivity::class.java))
         }
-
-        addMenu(root, "MOUSE SETTINGS", "Atur sensitivitas mouse") {
+        button("MOUSE SETTINGS", false) {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-
-        addMenu(root, "ACTIVATION", "Buka pengaturan aksesibilitas Android") {
+        button("AKTIFKAN ACCESSIBILITY", false) {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
-
-        root.addView(space(28))
-        root.addView(text(
-            "Connect your mouse and keyboard using OTG.",
-            12, muted, false
-        ))
-        root.addView(space(8))
-        root.addView(text(
-            "NIXA XPRO  •  BY NIXALONELY",
-            10, muted, true
-        ))
-
-        setContentView(scroll)
+        space(20)
+        text("STATUS", 13, blue, true)
+        text("Mode: No Root", 14, Color.WHITE, false)
+        text("Layanan keymapping membutuhkan Accessibility aktif.", 12, Color.LTGRAY, false)
+        text("NIXA XPRO • VERSION 1.0", 10, Color.GRAY, false)
     }
 
-    private fun section(value: String): TextView =
-        text(value, 13, blue, true).apply {
-            setPadding(0, 0, 0, 12)
-        }
-
-    private fun text(
-        value: String,
-        size: Int,
-        color: Int,
-        bold: Boolean
-    ) = TextView(this).apply {
-        text = value
-        textSize = size.toFloat()
-        setTextColor(color)
-        gravity = Gravity.CENTER
-        if (bold) setTypeface(null, android.graphics.Typeface.BOLD)
-    }
-
-    private fun card(value: String, color: Int) =
-        TextView(this).apply {
-            text = value
-            textSize = 12f
-            setTextColor(color)
-            gravity = Gravity.CENTER
-            setPadding(14, 16, 14, 16)
-            setBackgroundColor(panel)
-        }
-
-    private fun space(height: Int) = View(this).apply {
-        layoutParams = LinearLayout.LayoutParams(1, height)
-    }
-
-    private fun addMenu(
-        parent: LinearLayout,
-        title: String,
-        subtitle: String,
-        action: () -> Unit
-    ) {
-        val item = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(18, 15, 18, 15)
-            setBackgroundColor(panel)
-            setOnClickListener { action() }
-        }
-
-        item.addView(text(title, 15, Color.WHITE, true))
-        item.addView(space(5))
-        item.addView(text(subtitle, 11, muted, false))
-
-        val params = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
-            bottomMargin = 12
-        }
-
-        parent.addView(item, params)
-    }
-
-    private fun showInstalledGames() {
-        val pm = packageManager
-        val apps = pm.getInstalledApplications(0)
-            .filter { pm.getLaunchIntentForPackage(it.packageName) != null }
-            .sortedBy { pm.getApplicationLabel(it).toString().lowercase() }
-
-        val labels = apps.map {
-            pm.getApplicationLabel(it).toString()
-        }.toTypedArray()
-
-        if (labels.isEmpty()) {
-            AlertDialog.Builder(this)
-                .setMessage("Tidak ada aplikasi yang dapat dijalankan.")
-                .setPositiveButton("OK", null)
-                .show()
-            return
-        }
-
+    private fun chooseGame() {
+        val launchable = packageManager.getInstalledApplications(0)
+            .filter { packageManager.getLaunchIntentForPackage(it.packageName) != null }
+            .sortedBy { packageManager.getApplicationLabel(it).toString().lowercase() }
+        val names = launchable.map { packageManager.getApplicationLabel(it).toString() }
+        if (names.isEmpty()) return
         AlertDialog.Builder(this)
-            .setTitle("SELECT GAME")
-            .setItems(labels) { _, which ->
-                val app = apps[which]
-                getSharedPreferences("nixa", MODE_PRIVATE)
-                    .edit()
+            .setTitle("Pilih Game")
+            .setItems(names.toTypedArray()) { _, which ->
+                val app = launchable[which]
+                getSharedPreferences("nixa", MODE_PRIVATE).edit()
                     .putString("selected_game", app.packageName)
-                    .putString("selected_game_name", labels[which])
-                    .apply()
-
-                AlertDialog.Builder(this)
-                    .setMessage("${labels[which]} dipilih. Profil game tersimpan.")
-                    .setPositiveButton("OK", null)
-                    .show()
-            }
-            .setNegativeButton("CANCEL", null)
-            .show()
+                    .putString("selected_game_name", names[which]).apply()
+                build()
+            }.show()
     }
 
-    private fun showProfiles() {
-        val prefs = getSharedPreferences("nixa", MODE_PRIVATE)
-        val game = prefs.getString("selected_game_name", "Belum ada game")
-        val profile = prefs.getString("profile_name", "Default")
+    private fun text(value: String, size: Float, color: Int, bold: Boolean) {
+        root.addView(TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            if (bold) setTypeface(null, 1)
+            setPadding(2, 7, 2, 7)
+        })
+    }
 
-        AlertDialog.Builder(this)
-            .setTitle("CONTROL PROFILE")
-            .setMessage("Game: $game\nProfil: $profile")
-            .setPositiveButton("OK", null)
-            .show()
+    private fun button(value: String, primary: Boolean, action: () -> Unit) {
+        root.addView(Button(this).apply {
+            text = value
+            isAllCaps = false
+            setTextColor(Color.WHITE)
+            setBackgroundTintList(android.content.res.ColorStateList.valueOf(if (primary) blue else panel))
+            setOnClickListener { action() }
+        }, LinearLayout.LayoutParams(-1, 58).apply { bottomMargin = 9 })
+    }
+
+    private fun space(h: Int) {
+        root.addView(View(this), LinearLayout.LayoutParams(1, h))
     }
 }

@@ -1,83 +1,109 @@
 package com.nixalonely.nixaxpro
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.os.Bundle
+import android.graphics.Color
 import android.view.Gravity
-import android.widget.Button
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.TextView
+import android.view.MotionEvent
+import android.widget.*
 
 class KeymapActivity : Activity() {
+    private val prefs by lazy { getSharedPreferences("nixa", MODE_PRIVATE) }
+    private lateinit var canvas: FrameLayout
+    private val keys = listOf("W", "A", "S", "D", "SPACE", "SHIFT", "E", "Q", "R", "F")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val prefs = getSharedPreferences("nixa", MODE_PRIVATE)
+        window.statusBarColor = Color.rgb(9,13,25)
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(22, 28, 22, 22)
-            setBackgroundColor(0xFF080808.toInt())
+            setPadding(16,16,16,16)
+            setBackgroundColor(Color.rgb(9,13,25))
         }
-        val title = TextView(this).apply {
-            text = "EDIT KEYMAP"
-            textSize = 24f
-            setTextColor(-1)
-            gravity = Gravity.CENTER
+        root.addView(TextView(this).apply {
+            text = "NIXA XPRO  /  KEY MAPPING"
+            textSize = 20f
+            setTextColor(Color.WHITE)
+            setPadding(0,10,0,16)
+        })
+        root.addView(TextView(this).apply {
+            text = "Pilih tombol lalu geser ke posisi kontrol game."
+            setTextColor(Color.LTGRAY)
+        })
+        canvas = FrameLayout(this).apply {
+            setBackgroundColor(Color.rgb(25,34,53))
         }
-        root.addView(title)
-        val note = TextView(this).apply {
-            text = "Atur titik sentuh dalam koordinat layar (0–100%). Contoh: tombol W untuk maju."
-            textSize = 13f
-            setTextColor(0xFFBBBBBB.toInt())
-            setPadding(0, 16, 0, 16)
-        }
-        root.addView(note)
-        val keyInput = EditText(this).apply {
-            hint = "Tombol keyboard (contoh: W)"
-            setSingleLine()
-            setTextColor(-1)
-            setHintTextColor(0xFF888888.toInt())
-        }
-        root.addView(keyInput)
-        val xInput = EditText(this).apply {
-            hint = "Posisi X (0 sampai 100)"
-            inputType = 2
-            setTextColor(-1)
-            setHintTextColor(0xFF888888.toInt())
-        }
-        root.addView(xInput)
-        val yInput = EditText(this).apply {
-            hint = "Posisi Y (0 sampai 100)"
-            inputType = 2
-            setTextColor(-1)
-            setHintTextColor(0xFF888888.toInt())
-        }
-        root.addView(yInput)
+        root.addView(canvas, LinearLayout.LayoutParams(-1,0,1f).apply {
+            topMargin = 14; bottomMargin = 14
+        })
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val save = Button(this).apply {
-            text = "SIMPAN PEMETAAN"
-            setOnClickListener {
-                val key = keyInput.text.toString().trim().uppercase()
-                val x = xInput.text.toString().toFloatOrNull()
-                val y = yInput.text.toString().toFloatOrNull()
-                if (key.isEmpty() || x == null || y == null || x !in 0f..100f || y !in 0f..100f) {
-                    AlertDialog.Builder(this@KeymapActivity)
-                        .setMessage("Isi tombol dan koordinat X/Y antara 0–100.")
-                        .setPositiveButton("OK", null).show()
-                } else {
-                    prefs.edit().putFloat("key_${key}_x", x / 100f)
-                        .putFloat("key_${key}_y", y / 100f).apply()
-                    AlertDialog.Builder(this@KeymapActivity)
-                        .setMessage("Pemetaan $key disimpan pada X=$x%, Y=$y%.")
-                        .setPositiveButton("OK", null).show()
+            text = "SIMPAN"
+            setOnClickListener { Toast.makeText(this@KeymapActivity,"Layout tersimpan",Toast.LENGTH_SHORT).show(); finish() }
+        }
+        val add = Button(this).apply {
+            text = "TAMBAH TOMBOL"
+            setOnClickListener { addKey() }
+        }
+        row.addView(add, LinearLayout.LayoutParams(0,58,1f))
+        row.addView(save, LinearLayout.LayoutParams(0,58,1f))
+        root.addView(row)
+        setContentView(root)
+        keys.take(4).forEach { addKey(it) }
+    }
+
+    private fun addKey() {
+        val existing = keys.filter { prefs.getFloat("key_${it}_x", -1f) < 0f }
+        val next = existing.firstOrNull() ?: "BTN${canvas.childCount+1}"
+        addKey(next)
+    }
+
+    private fun addKey(key: String) {
+        val b = TextView(this).apply {
+            text = key
+            textSize = 13f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.rgb(42,105,220))
+            elevation = 8f
+            val savedX = prefs.getFloat("key_${key}_x", -1f)
+            val savedY = prefs.getFloat("key_${key}_y", -1f)
+            setOnTouchListener { v, e ->
+                val lp = v.layoutParams as FrameLayout.LayoutParams
+                when (e.action) {
+                    MotionEvent.ACTION_DOWN -> true
+                    MotionEvent.ACTION_MOVE -> {
+                        lp.leftMargin = (e.rawX - v.width/2).toInt().coerceIn(0, canvas.width-v.width)
+                        lp.topMargin = (e.rawY - v.height/2).toInt().coerceIn(0, canvas.height-v.height)
+                        v.layoutParams = lp
+                        true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        prefs.edit()
+                            .putFloat("key_${key}_x", lp.leftMargin.toFloat()/canvas.width.coerceAtLeast(1))
+                            .putFloat("key_${key}_y", lp.topMargin.toFloat()/canvas.height.coerceAtLeast(1))
+                            .apply()
+                        true
+                    }
+                    else -> true
                 }
             }
         }
-        root.addView(save)
-        val back = Button(this).apply {
-            text = "KEMBALI"
-            setOnClickListener { finish() }
+        val lp = FrameLayout.LayoutParams(62,62)
+        if (savedPosition(key) != null) {
+            val p = savedPosition(key)!!
+            lp.leftMargin = (p.first*canvas.width).toInt()
+            lp.topMargin = (p.second*canvas.height).toInt()
+        } else {
+            lp.leftMargin = (canvas.childCount%4)*75
+            lp.topMargin = (canvas.childCount/4)*75
         }
-        root.addView(back)
-        setContentView(root)
+        canvas.addView(b, lp)
+    }
+
+    private fun savedPosition(key: String): Pair<Float,Float>? {
+        val x = prefs.getFloat("key_${key}_x",-1f)
+        val y = prefs.getFloat("key_${key}_y",-1f)
+        return if (x < 0 || y < 0) null else Pair(x,y)
     }
 }
