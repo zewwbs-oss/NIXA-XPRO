@@ -2,154 +2,146 @@ package com.nixalonely.nixaxpro
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.content.Context
 import android.content.Intent
-import android.hardware.usb.UsbManager
+import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
-import android.net.Uri
-import android.os.Build
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 
 class MainActivity : Activity() {
-    private lateinit var usbStatus: TextView
-    private var waitingForOverlayPermission = false
+
+    private val bg = Color.rgb(10, 13, 20)
+    private val panel = Color.rgb(22, 28, 40)
+    private val blue = Color.rgb(35, 125, 255)
+    private val muted = Color.rgb(155, 166, 185)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         buildHome()
     }
 
-    override fun onResume() {
-        super.onResume()
-        updateUsbStatus()
-        if (waitingForOverlayPermission && Settings.canDrawOverlays(this)) {
-            waitingForOverlayPermission = false
-            val intent = Intent(this, FpsOverlayService::class.java)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent)
-            else startService(intent)
-        }
-    }
-
     private fun buildHome() {
-        val page = LinearLayout(this).apply {
+        val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(24, 28, 24, 20)
-            setBackgroundColor(0xFF080808.toInt())
+            setPadding(22, 28, 22, 20)
+            setBackgroundColor(bg)
         }
 
-        val brand = TextView(this).apply {
-            text = "NIXA XPRO"
-            textSize = 30f
-            gravity = Gravity.CENTER
-            setTextColor(0xFFFFFFFF.toInt())
-            letterSpacing = 0.12f
-        }
-        page.addView(brand, matchWrap())
+        val scroll = ScrollView(this)
+        scroll.addView(root)
 
-        val byline = TextView(this).apply {
-            text = "BY NIXALONELY"
-            textSize = 12f
-            gravity = Gravity.CENTER
-            setTextColor(0xFFAAAAAA.toInt())
-            letterSpacing = 0.18f
-        }
-        page.addView(byline, matchWrap())
+        root.addView(text("NIXA XPRO", 30, Color.WHITE, true))
+        root.addView(text("BY NIXALONELY", 11, blue, true))
+        root.addView(space(28))
 
-        usbStatus = TextView(this).apply {
-            textSize = 14f
-            setTextColor(0xFFCCCCCC.toInt())
-            setPadding(0, 24, 0, 24)
-            gravity = Gravity.CENTER
-        }
-        page.addView(usbStatus, matchWrap())
+        root.addView(section("KEYMAPPER CONTROL"))
 
-        addMenuButton(page, "TAMBAH / PILIH GAME") { showInstalledGames() }
-        addMenuButton(page, "GAME GRAPHICS CONTROL") {
-            startActivity(Intent(this, GraphicsActivity::class.java))
+        val status = if (Settings.Secure.getInt(
+                contentResolver,
+                Settings.Secure.ACCESSIBILITY_ENABLED, 0
+            ) == 1
+        ) "ACCESSIBILITY: CHECK SETTINGS"
+        else "ACCESSIBILITY: NOT CHECKED"
+
+        root.addView(card(status, muted))
+        root.addView(space(18))
+
+        addMenu(root, "SELECT GAME", "Pilih game yang ingin digunakan") {
+            showInstalledGames()
         }
-        addMenuButton(page, "FPS MONITOR • PC GAMING") { enableFpsOverlay() }
-        addMenuButton(page, "MATIKAN FPS MONITOR") {
-            stopService(Intent(this, FpsOverlayService::class.java))
-            AlertDialog.Builder(this).setMessage("FPS Monitor dimatikan.")
-                .setPositiveButton("OK", null).show()
-        }
-        addMenuButton(page, "EDIT KEYMAP") {
+
+        addMenu(root, "KEY MAPPING", "Atur tombol keyboard dan posisi kontrol") {
             startActivity(Intent(this, KeymapActivity::class.java))
         }
-        addMenuButton(page, "PROFIL KEYMAP") { showProfiles() }
-        addMenuButton(page, "PENGATURAN") {
+
+        addMenu(root, "CONTROL PROFILE", "Lihat profil kontrol tersimpan") {
+            showProfiles()
+        }
+
+        addMenu(root, "MOUSE SETTINGS", "Atur sensitivitas mouse") {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-        addMenuButton(page, "AKTIFKAN AKSESIBILITAS") {
+
+        addMenu(root, "ACTIVATION", "Buka pengaturan aksesibilitas Android") {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
 
-        val hint = TextView(this).apply {
-            text = "Sambungkan mouse/keyboard melalui OTG. Izin Android akan diminta bila diperlukan."
-            textSize = 12f
-            setTextColor(0xFF777777.toInt())
-            gravity = Gravity.CENTER
-            setPadding(8, 24, 8, 0)
-        }
-        page.addView(hint, matchWrap())
-        setContentView(page)
-        updateUsbStatus()
+        root.addView(space(28))
+        root.addView(text(
+            "Connect your mouse and keyboard using OTG.",
+            12, muted, false
+        ))
+        root.addView(space(8))
+        root.addView(text(
+            "NIXA XPRO  •  BY NIXALONELY",
+            10, muted, true
+        ))
+
+        setContentView(scroll)
     }
 
-    private fun addMenuButton(parent: LinearLayout, label: String, action: () -> Unit) {
-        val button = Button(this).apply {
-            text = label
-            textSize = 14f
-            isAllCaps = false
-            setTextColor(0xFFFFFFFF.toInt())
-            setBackgroundColor(0xFF242424.toInt())
+    private fun section(value: String): TextView =
+        text(value, 13, blue, true).apply {
+            setPadding(0, 0, 0, 12)
+        }
+
+    private fun text(
+        value: String,
+        size: Int,
+        color: Int,
+        bold: Boolean
+    ) = TextView(this).apply {
+        text = value
+        textSize = size.toFloat()
+        setTextColor(color)
+        gravity = Gravity.CENTER
+        if (bold) setTypeface(null, android.graphics.Typeface.BOLD)
+    }
+
+    private fun card(value: String, color: Int) =
+        TextView(this).apply {
+            text = value
+            textSize = 12f
+            setTextColor(color)
+            gravity = Gravity.CENTER
+            setPadding(14, 16, 14, 16)
+            setBackgroundColor(panel)
+        }
+
+    private fun space(height: Int) = View(this).apply {
+        layoutParams = LinearLayout.LayoutParams(1, height)
+    }
+
+    private fun addMenu(
+        parent: LinearLayout,
+        title: String,
+        subtitle: String,
+        action: () -> Unit
+    ) {
+        val item = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(18, 15, 18, 15)
+            setBackgroundColor(panel)
             setOnClickListener { action() }
         }
-        val lp = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, 58
-        ).apply { topMargin = 10 }
-        parent.addView(button, lp)
-    }
 
-    private fun enableFpsOverlay() {
-        if (!Settings.canDrawOverlays(this)) {
-            AlertDialog.Builder(this)
-                .setTitle("Izin Overlay Dibutuhkan")
-                .setMessage("Izinkan NIXA XPRO tampil di atas game agar FPS Monitor dapat muncul di kanan bawah.")
-                .setPositiveButton("BUKA IZIN") { _, _ ->
-                    waitingForOverlayPermission = true
-                    val intent = Intent(
-                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                        Uri.parse("package:$packageName")
-                    )
-                    startActivity(intent)
-                }
-                .setNegativeButton("BATAL", null)
-                .show()
-            return
-        }
-        val intent = Intent(this, FpsOverlayService::class.java)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent)
-        else startService(intent)
-        AlertDialog.Builder(this).setTitle("FPS Monitor")
-            .setMessage("Overlay PC Gaming di kanan bawah telah dimulai. FPS game asli hanya dapat ditampilkan jika perangkat/game menyediakan datanya.")
-            .setPositiveButton("OK", null).show()
-    }
+        item.addView(text(title, 15, Color.WHITE, true))
+        item.addView(space(5))
+        item.addView(text(subtitle, 11, muted, false))
 
-    private fun updateUsbStatus() {
-        val manager = getSystemService(Context.USB_SERVICE) as UsbManager
-        val devices = manager.deviceList.values
-        usbStatus.text = if (devices.isEmpty()) {
-            "MOUSE: BELUM TERDETEKSI     •     KEYBOARD: BELUM TERDETEKSI"
-        } else {
-            "PERANGKAT USB TERDETEKSI: ${devices.size}\n" +
-                devices.joinToString("\n") { "${it.manufacturerName ?: "USB"} ${it.productName ?: "Device"}" }
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            bottomMargin = 12
         }
+
+        parent.addView(item, params)
     }
 
     private fun showInstalledGames() {
@@ -157,29 +149,47 @@ class MainActivity : Activity() {
         val apps = pm.getInstalledApplications(0)
             .filter { pm.getLaunchIntentForPackage(it.packageName) != null }
             .sortedBy { pm.getApplicationLabel(it).toString().lowercase() }
-        val labels = apps.map { pm.getApplicationLabel(it).toString() }.toTypedArray()
+
+        val labels = apps.map {
+            pm.getApplicationLabel(it).toString()
+        }.toTypedArray()
+
         if (labels.isEmpty()) {
-            AlertDialog.Builder(this).setMessage("Tidak ada aplikasi yang dapat dijalankan.")
-                .setPositiveButton("OK", null).show()
+            AlertDialog.Builder(this)
+                .setMessage("Tidak ada aplikasi yang dapat dijalankan.")
+                .setPositiveButton("OK", null)
+                .show()
             return
         }
-        AlertDialog.Builder(this).setTitle("Pilih Game")
+
+        AlertDialog.Builder(this)
+            .setTitle("SELECT GAME")
             .setItems(labels) { _, which ->
                 val app = apps[which]
-                val launch = pm.getLaunchIntentForPackage(app.packageName)
-                if (launch != null) startActivity(launch)
-            }.setNegativeButton("Tutup", null).show()
+                getSharedPreferences("nixa", MODE_PRIVATE)
+                    .edit()
+                    .putString("selected_game", app.packageName)
+                    .putString("selected_game_name", labels[which])
+                    .apply()
+
+                AlertDialog.Builder(this)
+                    .setMessage("${labels[which]} dipilih. Profil game tersimpan.")
+                    .setPositiveButton("OK", null)
+                    .show()
+            }
+            .setNegativeButton("CANCEL", null)
+            .show()
     }
 
     private fun showProfiles() {
         val prefs = getSharedPreferences("nixa", MODE_PRIVATE)
+        val game = prefs.getString("selected_game_name", "Belum ada game")
         val profile = prefs.getString("profile_name", "Default")
-        AlertDialog.Builder(this).setTitle("Profil Keymap")
-            .setMessage("Profil aktif: $profile\nBuka Edit Keymap untuk mengatur koordinat tombol.")
-            .setPositiveButton("OK", null).show()
-    }
 
-    private fun matchWrap() = LinearLayout.LayoutParams(
-        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-    )
+        AlertDialog.Builder(this)
+            .setTitle("CONTROL PROFILE")
+            .setMessage("Game: $game\nProfil: $profile")
+            .setPositiveButton("OK", null)
+            .show()
+    }
 }
