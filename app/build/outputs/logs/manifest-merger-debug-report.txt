@@ -1,0 +1,116 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:1:1-35:12
+INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:1:1-35:12
+INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:1:1-35:12
+INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:1:1-35:12
+MERGED from [androidx.databinding:viewbinding:8.7.3] /root/.gradle/caches/8.9/transforms/1bb738773ec3c9e51c643605a92ac6aa/transformed/viewbinding-8.7.3/AndroidManifest.xml:2:1-7:12
+	package
+		INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:1:11-69
+uses-feature#android.hardware.usb.host
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:2:5-87
+	android:required
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:2:60-84
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:2:19-59
+uses-permission#android.permission.QUERY_ALL_PACKAGES
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:3:5-77
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:3:22-74
+uses-permission#android.permission.SYSTEM_ALERT_WINDOW
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:4:5-78
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:4:22-75
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:5:5-77
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:5:22-74
+application
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:6:5-34:19
+INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:6:5-34:19
+	android:extractNativeLibs
+		INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml
+	android:supportsRtl
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:10:9-35
+	android:label
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:8:9-34
+	android:allowBackup
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:7:9-35
+	android:theme
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:9:9-40
+activity#com.nixalonely.nixaxpro.GraphicsActivity
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:11:9-79
+	android:exported
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:11:52-76
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:11:19-51
+activity#com.nixalonely.nixaxpro.KeymapActivity
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:12:9-77
+	android:exported
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:12:50-74
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:12:19-49
+activity#com.nixalonely.nixaxpro.SettingsActivity
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:13:9-79
+	android:exported
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:13:52-76
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:13:19-51
+activity#com.nixalonely.nixaxpro.MainActivity
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:14:9-19:20
+	android:exported
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:14:48-71
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:14:19-47
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:15:13-18:29
+action#android.intent.action.MAIN
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:16:17-69
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:16:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:17:17-77
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:17:27-74
+service#com.nixalonely.nixaxpro.FpsOverlayService
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:20:9-22:40
+	android:exported
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:22:13-37
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:21:13-46
+service#com.nixalonely.nixaxpro.NixaAccessibilityService
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:23:9-33:19
+	android:exported
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:26:13-36
+	android:permission
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:25:13-79
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:24:13-53
+intent-filter#action:name:android.accessibilityservice.AccessibilityService
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:27:13-29:29
+action#android.accessibilityservice.AccessibilityService
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:28:17-92
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:28:25-89
+meta-data#android.accessibilityservice
+ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:30:13-32:72
+	android:resource
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:32:17-69
+	android:name
+		ADDED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:31:17-60
+uses-sdk
+INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml
+INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml
+MERGED from [androidx.databinding:viewbinding:8.7.3] /root/.gradle/caches/8.9/transforms/1bb738773ec3c9e51c643605a92ac6aa/transformed/viewbinding-8.7.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:8.7.3] /root/.gradle/caches/8.9/transforms/1bb738773ec3c9e51c643605a92ac6aa/transformed/viewbinding-8.7.3/AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml

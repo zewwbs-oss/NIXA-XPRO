@@ -1,0 +1,7 @@
+com.nixalonely.nixaxpro.app-pngs-0 /root/nixa/NIXA_XPRO/app/build/generated/res/pngs/debug
+com.nixalonely.nixaxpro.app-resValues-1 /root/nixa/NIXA_XPRO/app/build/generated/res/resValues/debug
+com.nixalonely.nixaxpro.app-packageDebugResources-2 /root/nixa/NIXA_XPRO/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.nixalonely.nixaxpro.app-packageDebugResources-3 /root/nixa/NIXA_XPRO/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.nixalonely.nixaxpro.app-debug-4 /root/nixa/NIXA_XPRO/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.nixalonely.nixaxpro.app-debug-5 /root/nixa/NIXA_XPRO/app/src/debug/res
+com.nixalonely.nixaxpro.app-main-6 /root/nixa/NIXA_XPRO/app/src/main/res

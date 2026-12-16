@@ -1,0 +1,106 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.nixalonely.nixaxpro"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="32" />
+10
+11    <uses-feature
+11-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:2:5-87
+12        android:name="android.hardware.usb.host"
+12-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:2:19-59
+13        android:required="false" />
+13-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:2:60-84
+14
+15    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+15-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:3:5-77
+15-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:3:22-74
+16    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+16-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:4:5-78
+16-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:4:22-75
+17    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+17-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:5:5-77
+17-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:5:22-74
+18
+19    <application
+19-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:6:5-34:19
+20        android:allowBackup="true"
+20-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:7:9-35
+21        android:debuggable="true"
+22        android:extractNativeLibs="false"
+23        android:label="NIXA XPRO"
+23-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:8:9-34
+24        android:supportsRtl="true"
+24-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:10:9-35
+25        android:theme="@style/AppTheme" >
+25-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:9:9-40
+26        <activity
+26-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:11:9-79
+27            android:name="com.nixalonely.nixaxpro.GraphicsActivity"
+27-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:11:19-51
+28            android:exported="false" />
+28-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:11:52-76
+29        <activity
+29-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:12:9-77
+30            android:name="com.nixalonely.nixaxpro.KeymapActivity"
+30-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:12:19-49
+31            android:exported="false" />
+31-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:12:50-74
+32        <activity
+32-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:13:9-79
+33            android:name="com.nixalonely.nixaxpro.SettingsActivity"
+33-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:13:19-51
+34            android:exported="false" />
+34-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:13:52-76
+35        <activity
+35-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:14:9-19:20
+36            android:name="com.nixalonely.nixaxpro.MainActivity"
+36-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:14:19-47
+37            android:exported="true" >
+37-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:14:48-71
+38            <intent-filter>
+38-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:15:13-18:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:16:17-69
+39-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:16:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:17:17-77
+41-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:17:27-74
+42            </intent-filter>
+43        </activity>
+44
+45        <service
+45-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:20:9-22:40
+46            android:name="com.nixalonely.nixaxpro.FpsOverlayService"
+46-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:21:13-46
+47            android:exported="false" />
+47-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:22:13-37
+48        <service
+48-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:23:9-33:19
+49            android:name="com.nixalonely.nixaxpro.NixaAccessibilityService"
+49-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:24:13-53
+50            android:exported="true"
+50-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:26:13-36
+51            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+51-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:25:13-79
+52            <intent-filter>
+52-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:27:13-29:29
+53                <action android:name="android.accessibilityservice.AccessibilityService" />
+53-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:28:17-92
+53-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:28:25-89
+54            </intent-filter>
+55
+56            <meta-data
+56-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:30:13-32:72
+57                android:name="android.accessibilityservice"
+57-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:31:17-60
+58                android:resource="@xml/accessibility_service_config" />
+58-->/root/nixa/NIXA_XPRO/app/src/main/AndroidManifest.xml:32:17-69
+59        </service>
+60    </application>
+61
+62</manifest>
