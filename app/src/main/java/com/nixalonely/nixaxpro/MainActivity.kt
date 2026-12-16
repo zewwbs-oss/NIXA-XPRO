@@ -1,6 +1,7 @@
 package com.nixalonely.nixaxpro
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -32,17 +33,17 @@ class MainActivity : Activity() {
         scroll.addView(root)
         setContentView(scroll)
 
-        text("NIXA XPRO", 29, Color.WHITE, true)
-        text("BY NIXALONELY  •  GAMING CONTROL", 11, blue, true)
+        text("NIXA XPRO", 29f, Color.WHITE, true)
+        text("BY NIXALONELY  •  GAMING CONTROL", 11f, blue, true)
         space(24)
         val prefs = getSharedPreferences("nixa", MODE_PRIVATE)
         val game = prefs.getString("selected_game_name", "Belum ada game dipilih")
-        text("GAME TERPILIH", 11, Color.LTGRAY, true)
-        text(game ?: "Belum ada game dipilih", 18, Color.WHITE, true)
+        text("GAME TERPILIH", 11f, Color.LTGRAY, true)
+        text(game ?: "Belum ada game dipilih", 18f, Color.WHITE, true)
         space(12)
         button("PILIH GAME", true) { chooseGame() }
         space(20)
-        text("CONTROL CENTER", 13, blue, true)
+        text("CONTROL CENTER", 13f, blue, true)
         button("KEY MAPPING EDITOR", true) {
             startActivity(Intent(this, KeymapActivity::class.java))
         }
@@ -56,10 +57,10 @@ class MainActivity : Activity() {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
         space(20)
-        text("STATUS", 13, blue, true)
-        text("Mode: No Root", 14, Color.WHITE, false)
-        text("Layanan keymapping membutuhkan Accessibility aktif.", 12, Color.LTGRAY, false)
-        text("NIXA XPRO • VERSION 1.0", 10, Color.GRAY, false)
+        text("STATUS", 13f, blue, true)
+        text("Mode: No Root", 14f, Color.WHITE, false)
+        text("Layanan keymapping membutuhkan Accessibility aktif.", 12f, Color.LTGRAY, false)
+        text("NIXA XPRO • VERSION 1.0", 10f, Color.GRAY, false)
     }
 
     private fun chooseGame() {
